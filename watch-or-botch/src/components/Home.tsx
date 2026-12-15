@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getMovies } from "../services/apiService";
 import type { Movie } from "../services/apiService";
-
+import { Link } from "react-router";
 export default function Home() {
     const [movies, setMovies] = useState<Movie[]>([]);
     const [loading, setLoading] = useState(true);
@@ -32,11 +32,10 @@ export default function Home() {
             {movies.map((movie) => (
                 <div key={movie.id}>
                     <h3>{movie.title}</h3>
-                    <img src={movie.imageUrl} alt={movie.title} width={150} />
+                    
                     <h3><br></br></h3>
-                     <a href="#" className="inline-flex items-center px-3 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-blue-300">
-                        Read more
-                    </a>
+                     <Link to={`/movies/${movie.id}`}><img src={movie.imageUrl} alt={movie.title} width={150} /></Link>
+                        
                     {/* <p>{movie.genre?.title} | {movie.audienceRating?.title}</p> */}
                     {/* <p>{movie.runtime} min | {movie.releasedate}</p> */}
                     {/* <p>{movie.synopsis}</p> */}
